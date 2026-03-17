@@ -1,7 +1,7 @@
 import { type ExtendedRecordMap } from 'notion-types'
 import { parsePageId, uuidToId } from 'notion-utils'
 
-import { includeNotionIdInUrls } from './config'
+import { includeNotionIdInUrls, inversePageUrlOverrides } from './config'
 import { getCanonicalPageId } from './get-canonical-page-id'
 import { type Site } from './types'
 
@@ -13,8 +13,10 @@ export const mapPageUrl =
   (site: Site, recordMap: ExtendedRecordMap, searchParams: URLSearchParams) =>
   (pageId = '') => {
     const pageUuid = parsePageId(pageId, { uuid: true })!
+    const cleanPageId = uuidToId(pageUuid)
+    const override = inversePageUrlOverrides[cleanPageId]
 
-    if (uuidToId(pageUuid) === site.rootNotionPageId) {
+    if (cleanPageId === site.rootNotionPageId && !override) {
       return createUrl('/', searchParams)
     } else {
       return createUrl(
@@ -28,8 +30,10 @@ export const getCanonicalPageUrl =
   (site: Site, recordMap: ExtendedRecordMap) =>
   (pageId = '') => {
     const pageUuid = parsePageId(pageId, { uuid: true })!
+    const cleanPageId = uuidToId(pageUuid)
+    const override = inversePageUrlOverrides[cleanPageId]
 
-    if (uuidToId(pageId) === site.rootNotionPageId) {
+    if (cleanPageId === site.rootNotionPageId && !override) {
       return `https://${site.domain}`
     } else {
       return `https://${site.domain}/${getCanonicalPageId(pageUuid, recordMap, {
