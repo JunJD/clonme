@@ -1,53 +1,42 @@
 # Contributing
 
-Suggestions and pull requests are highly encouraged. Have a look at the [open issues](https://github.com/NotionX/react-notion-x/issues?q=is%3Aissue+is%3Aopen+label%3A%22help+wanted%22+sort%3Areactions-%2B1-desc), especially [the easy ones](https://github.com/NotionX/react-notion-x/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22+sort%3Areactions-%2B1-desc).
+`clonme` 当前处于从内容站走向数字人系统的早期阶段。贡献应优先服务下面几类目标：
+
+- Agent 窗口与数字人交互体验
+- 个人知识、记忆、便签的接入与组织
+- 面向 GEO / Agent 的结构化信息输出
+- 围绕个体的数据模型、检索与长期记忆能力
 
 ## Development
 
-To develop the project locally, you'll need a recent version of Node.js and `pnpm` installed globally.
+本地开发要求：
 
-To get started, clone the repo and run `pnpm` from the root directory:
+- Node.js 20+
+- `pnpm`
 
-```bash
-git clone https://github.com/transitive-bullshit/nextjs-notion-starter-kit
-cd nextjs-notion-starter-kit
-pnpm
-```
-
-Now that your dependencies are installed, you can run the local Next.js dev server:
+安装依赖并启动：
 
 ```bash
+pnpm install
 pnpm dev
 ```
 
-You should now be able to open `http://localhost:3000` to view the webapp.
+默认地址：
+
+```bash
+http://localhost:3000
+```
+
+## Before You Commit
+
+- 保持提交聚焦，避免把无关改动混进同一个提交。
+- 提交前运行 `pnpm test:lint`。
+- 如果你改动了站点定位、元信息或 Notion 数据结构，请同步更新 `readme.md` 与 `site.config.ts`。
 
 ## Production
 
-To build for production, you can run:
+生产构建：
 
 ```bash
 pnpm build
 ```
-
-Which just runs `next build` under the hood.
-
-### Local-linked react-notion-x
-
-If you are making changes to `react-notion-x` and want to test them out with `nextjs-notion-starter-kit`, you'll first need to [set up and build `react-notion-x` locally](https://github.com/NotionX/react-notion-x/blob/master/contributing.md).
-
-Once you have `react-notion-x` set up and built locally, you can link these local deps into `nextjs-notion-starter-kit`:
-
-```bash
-pnpm deps:link
-```
-
-With this setup, in one tab, you can run `pnpm dev` to keep `react-notion-x` up-to-date, and in another tab, you can run `pnpm dev` to keep `nextjs-notion-starter-kit` up-to-date.
-
-### Gotchas
-
-Whenever you make a change to one of the `react-notion-x` packages, it will automatically be recompiled into its respective `build` folder, and the `pnpm dev` from `nextjs-notion-starter-kit` should hot-reload it in the browser.
-
-Sometimes, this process gets a little out of whack, and if you're not sure what's going on, I usually just quit one or both of the `pnpm dev` commands and restart them.
-
-If you're seeing something unexpected while debugging with Next.js, try running `rm -rf .next` to refresh the Next.js cache before running `pnpm dev` again.

@@ -1,10 +1,22 @@
 {
-  "name": "nextjs-notion-starter-kit",
+  "name": "clonme",
   "version": "2.0.0",
   "private": true,
-  "description": "The perfect starter kit for building beautiful websites with Next.js and Notion.",
-  "author": "Travis Fischer <travis@transitivebullsh.it>",
-  "repository": "transitive-bullshit/nextjs-notion-starter-kit",
+  "description": "An AI-native blog and digital self operating system for building a living online self.",
+  "author": "Junjie Ding",
+  "keywords": [
+    "clonme",
+    "ai-native blog",
+    "digital self",
+    "digital human",
+    "agent",
+    "agent window",
+    "personal geo",
+    "memory system",
+    "personal knowledge base",
+    "notion",
+    "nextjs"
+  ],
   "license": "MIT",
   "packageManager": "pnpm@10.29.3",
   "engines": {

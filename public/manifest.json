@@ -1,6 +1,7 @@
 {
-  "name": "Next.js Notion Starter Kit",
-  "short_name": "Starter Kit",
+  "name": "clonme",
+  "short_name": "clonme",
+  "description": "AI-native blog and digital self operating system.",
   "icons": [
     {
       "src": "/favicon.png",

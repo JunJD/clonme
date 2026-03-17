@@ -1,13 +1,19 @@
+import * as config from '@/lib/config'
+
 import styles from './styles.module.css'
 
 export function GitHubShareButton() {
+  if (!config.github) {
+    return null
+  }
+
   return (
     <a
-      href='https://github.com/transitive-bullshit/nextjs-notion-starter-kit'
+      href={`https://github.com/${config.github}`}
       target='_blank'
       rel='noopener noreferrer'
       className={styles.githubCorner}
-      aria-label='View source on GitHub'
+      aria-label='View GitHub profile'
     >
       <svg
         width='80'
