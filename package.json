@@ -4,6 +4,7 @@
   "private": true,
   "description": "An AI-native blog and digital self operating system for building a living online self.",
   "author": "Junjie Ding",
+  "repository": "JunJD/clonme",
   "keywords": [
     "clonme",
     "ai-native blog",

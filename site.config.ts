@@ -21,7 +21,7 @@ export default siteConfig({
 
   // social usernames (optional)
   // twitter: '',
-  // github: '',
+  github: 'JunJD',
   // linkedin: '',
   // mastodon: '#', // optional mastodon profile URL, provides link verification
   // newsletter: '#', // optional newsletter URL
